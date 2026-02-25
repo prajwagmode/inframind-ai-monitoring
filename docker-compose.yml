@@ -1,0 +1,40 @@
+services:
+
+  mysql:
+    image: mysql:8.3
+    container_name: inframind-mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: inframind_db
+      MYSQL_USER: inframind_user
+      MYSQL_PASSWORD: inframind123
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+
+  app:
+    build: ./inframind
+    container_name: inframind-app
+    restart: always
+    depends_on:
+      - mysql
+      - ai-service
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/inframind_db
+      SPRING_DATASOURCE_USERNAME: inframind_user
+      SPRING_DATASOURCE_PASSWORD: inframind123
+      AI_BASE_URL: http://ai-service:8000
+
+  ai-service:
+    build: ./inframind-ai
+    container_name: inframind-ai
+    restart: always
+    ports:
+      - "8000:8000"
+
+volumes:
+  mysql-data:

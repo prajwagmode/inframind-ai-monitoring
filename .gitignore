@@ -1,0 +1,16 @@
+# Mac
+.DS_Store
+
+# Java
+inframind/target/
+*.log
+
+# Python
+inframind-ai/venv/
+inframind-ai/__pycache__/
+*.pyc
+
+# IDE
+.idea/
+.vscode/
+*.iml
